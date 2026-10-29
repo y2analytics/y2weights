@@ -94,6 +94,12 @@ combine_data <- function(
   remove_missing
 ) {
   w_var_quoed <- rlang::sym(w_variable)
+  # Same keying rule as define_target_y2(): labelled targets are named by value
+  target_key <- dplyr::if_else(
+    haven::is.labelled(dataset[[w_variable]]),
+    'value',
+    'label'
+  )
   ## Unweighted freqs
   if (remove_missing == TRUE) {
     # Filter out "MISSING" values
@@ -108,6 +114,7 @@ combine_data <- function(
       ) %>%
       dplyr::select(
         'variable',
+        'value',
         'label',
         result_unweighted = 'result'
       )
@@ -121,6 +128,7 @@ combine_data <- function(
       ) %>%
       dplyr::select(
         'variable',
+        'value',
         'label',
         result_unweighted = 'result'
       )
@@ -141,7 +149,7 @@ combine_data <- function(
       ) %>%
       dplyr::select(
         'variable',
-        'label',
+        'value',
         result_weighted = 'result'
       )
   } else {
@@ -155,7 +163,7 @@ combine_data <- function(
       ) %>%
       dplyr::select(
         'variable',
-        'label',
+        'value',
         result_weighted = 'result'
       )
   }
@@ -178,7 +186,7 @@ combine_data <- function(
       ) %>%
       dplyr::select(
         'variable',
-        label = 1,
+        !!target_key := 1,
         'target'
       )
   }
@@ -189,11 +197,11 @@ combine_data <- function(
     results <- unweighted %>%
       dplyr::left_join(
         expected,
-        by = c('variable', 'label')
+        by = c('variable', target_key)
       ) %>%
       dplyr::left_join(
         weighted,
-        by = c('variable', 'label')
+        by = c('variable', 'value')
       ) %>%
       dplyr::mutate(
         movement = round(
@@ -210,7 +218,7 @@ combine_data <- function(
     results <- unweighted %>%
       dplyr::left_join(
         weighted,
-        by = c('variable', 'label')
+        by = c('variable', 'value')
       ) %>%
       dplyr::mutate(
         movement = round(
@@ -219,6 +227,8 @@ combine_data <- function(
         )
       )
   }
+
+  results <- dplyr::select(results, !'value')
 
   return(results)
 }
