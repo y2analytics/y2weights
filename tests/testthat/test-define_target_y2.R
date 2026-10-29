@@ -36,7 +36,7 @@ test_that('Error: MISSING should not be in target_params', {
       c(
         'Female' = 0.55,
         'Male' = 0.44,
-        'MISSING' = .01
+        'MISSING' = 0.01
       )
     ),
     'Do not supply target_params for "MISSING" values. These are calculated automatically and weighted to 1 on this parameter',

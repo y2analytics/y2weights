@@ -18,9 +18,9 @@
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
-#'       '1' = .49,
-#'       '2' = .5,
-#'       '3' = .01
+#'       '1' = 0.49,
+#'       '2' = 0.5,
+#'       '3' = 0.01
 #'     )
 #'   )
 
@@ -48,7 +48,7 @@ define_target_y2 <- function(
 
   ## Make the prop table when there are missing levels
   if ('MISSING' %in% var_levels) {
-    if (NA %in% var_levels) {
+    if (anyNA(var_levels)) {
       stop(
         stringr::str_c(
           'variable "',
@@ -74,7 +74,7 @@ define_target_y2 <- function(
 
     ## Make prop table without the row for MISSING levels
   } else {
-    if (NA %in% var_levels) {
+    if (anyNA(var_levels)) {
       stop(
         stringr::str_c(
           'variable "',

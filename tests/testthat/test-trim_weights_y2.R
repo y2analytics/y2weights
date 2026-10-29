@@ -79,7 +79,7 @@ test_that('Right output', {
     class(test_df$trimmed_weights),
     'numeric'
   )
-  expect_false(any(is.na(test_df$trimmed_weights)))
+  expect_false(anyNA(test_df$trimmed_weights))
   expect_true(upper_expected <= upper_actual)
   expect_true(lower_expected >= lower_actual)
 })

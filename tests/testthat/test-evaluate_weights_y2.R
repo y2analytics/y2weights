@@ -184,7 +184,12 @@ test_that('Targets are matched on value for labelled variables', {
   set.seed(1)
   labelled_df <- tibble::tibble(
     country = haven::labelled(
-      sample(c(1, 2, 3, 97), 500, replace = TRUE, prob = c(.5, .3, .15, .05)),
+      sample(
+        c(1, 2, 3, 97),
+        500,
+        replace = TRUE,
+        prob = c(0.5, 0.3, 0.15, 0.05)
+      ),
       labels = c(
         'Canada' = 1,
         'United States' = 2,
@@ -197,7 +202,7 @@ test_that('Targets are matched on value for labelled variables', {
   define_target_y2(
     labelled_df,
     country,
-    c('1' = .4, '2' = .4, '3' = .15, '97' = .05)
+    c('1' = 0.4, '2' = 0.4, '3' = 0.15, '97' = 0.05)
   )
   labelled_df$weights <- weights(rake_y2(labelled_df, country))
 
@@ -211,7 +216,7 @@ test_that('Targets are matched on value for labelled variables', {
     weights_eval$label,
     c('Canada', 'United States', 'Norway', 'Other')
   )
-  expect_equal(weights_eval$target, c(.4, .4, .15, .05))
+  expect_equal(weights_eval$target, c(0.4, 0.4, 0.15, 0.05))
   expect_false('value' %in% colnames(weights_eval))
 })
 
@@ -219,7 +224,7 @@ test_that('Targets are matched on label for factor variables', {
   set.seed(1)
   factor_df <- tibble::tibble(
     region = factor(
-      sample(c('East', 'West'), 500, replace = TRUE, prob = c(.7, .3)),
+      sample(c('East', 'West'), 500, replace = TRUE, prob = c(0.7, 0.3)),
       levels = c('East', 'West')
     )
   )
@@ -227,7 +232,7 @@ test_that('Targets are matched on label for factor variables', {
   define_target_y2(
     factor_df,
     region,
-    c('East' = .5, 'West' = .5)
+    c('East' = 0.5, 'West' = 0.5)
   )
   factor_df$weights <- weights(rake_y2(factor_df, region))
 
@@ -238,5 +243,5 @@ test_that('Targets are matched on label for factor variables', {
   )
 
   expect_equal(weights_eval$label, c('East', 'West'))
-  expect_equal(weights_eval$target, c(.5, .5))
+  expect_equal(weights_eval$target, c(0.5, 0.5))
 })
