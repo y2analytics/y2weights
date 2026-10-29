@@ -10,10 +10,11 @@
 #' @param target_params A named vector containing target parameters you wish your data to be weighted to. If the variable has a "MISSING" level, you do not need to include it in the target_params, it will be calculated automatically (essentially set to weight those respondents as 1, the mean).
 #' @export
 #' @importFrom rlang .data
-#' @importFrom data.table :=
+#' @importFrom rlang :=
+#' @importFrom haven is.labelled
 #' @return A tibble with population parameters to the environment
 #' @examples
-#' municipal_data %>%
+#' municipal_data |>
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
@@ -41,8 +42,8 @@ define_target_y2 <- function(
     )
   }
 
-  var_levels <- dataset %>%
-    dplyr::count({{ variable }}) %>%
+  var_levels <- dataset |>
+    dplyr::count({{ variable }}) |>
     dplyr::pull({{ variable }})
 
   ## Make the prop table when there are missing levels
@@ -62,12 +63,12 @@ define_target_y2 <- function(
     target_table <-
       tibble::tibble(
         {{ variable }} := c(
-          target_params %>% names(),
+          target_params |> names(),
           'MISSING'
         ),
         prop = c(
-          target_params %>% unname() * nrow(dataset),
-          (dataset %>% dplyr::filter({{ variable }} == 'MISSING') %>% nrow())
+          target_params |> unname() * nrow(dataset),
+          (dataset |> dplyr::filter({{ variable }} == 'MISSING') |> nrow())
         )
       )
 
@@ -87,33 +88,33 @@ define_target_y2 <- function(
 
     target_table <-
       tibble::tibble(
-        {{ variable }} := target_params %>% names(),
-        prop = target_params %>% unname() * nrow(dataset)
+        {{ variable }} := target_params |> names(),
+        prop = target_params |> unname() * nrow(dataset)
       )
   }
 
   ## Ensure that weight groups strings are the same as the data
   if (haven::is.labelled(dataset[[variable_string]])) {
     expected_inputs <-
-      dataset %>%
+      dataset |>
       y2clerk::freqs(
         {{ variable }}
-      ) %>%
+      ) |>
       dplyr::arrange(
         .data$value
-      ) %>%
+      ) |>
       dplyr::pull(
         .data$value
       )
   } else {
     expected_inputs <-
-      dataset %>%
+      dataset |>
       y2clerk::freqs(
         {{ variable }}
-      ) %>%
+      ) |>
       dplyr::arrange(
         .data$label
-      ) %>%
+      ) |>
       dplyr::pull(
         .data$label
       )
@@ -121,22 +122,22 @@ define_target_y2 <- function(
 
   ## Ensure inputs are correct
   supplied_inputs <-
-    target_table %>%
+    target_table |>
     dplyr::arrange(
       {{ variable }}
-    ) %>%
+    ) |>
     dplyr::pull(
       {{ variable }}
     )
 
   only_in_supplied <-
-    supplied_inputs %>%
+    supplied_inputs |>
     setdiff(
       expected_inputs
     )
 
   only_in_expected <-
-    expected_inputs %>%
+    expected_inputs |>
     setdiff(
       supplied_inputs
     )

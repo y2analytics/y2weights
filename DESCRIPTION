@@ -8,14 +8,14 @@ Authors@R: c(
     person('Pearce', 'Solomon', email = 'pearce@y2analytics.com', role = 'aut'),
     person('Y2 Analytics', role = c('cph', 'fnd')))
 Description: Tools to ease and standardize weighting, allowing you to use your extra time to hit the weights at the gym.
-License: GPL-3 + file LICENSE
+License: GPL-3
 URL: https://github.com/y2analytics/y2weights.git, https://y2analytics.github.io/y2weights/
 BugReports: https://github.com/y2analytics/y2weights/issues
+Depends:
+    R (>= 4.1.0)
 Imports:
     dplyr (>= 1.0.0),
-    magrittr,
     rlang,
-    data.table,
     haven,
     purrr,
     stringr,
@@ -26,6 +26,6 @@ Suggests:
     testthat
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.2.3
 Remotes:
     y2analytics/y2clerk
+Config/roxygen2/version: 8.1.0
