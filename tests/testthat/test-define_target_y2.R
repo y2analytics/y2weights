@@ -7,7 +7,7 @@ test_df <- data.frame(
     rep('Male', 375), # 50%
     rep('Female', 368), # 49%
     rep('MISSING', 7) # 1%
-  ) %>%
+  ) |>
     sample(),
   w_age = c(
     rep('18 - 34', 75), # 10%
@@ -15,13 +15,13 @@ test_df <- data.frame(
     rep('45 - 54', 150), # 20%
     rep('55 - 64', 150), # 20%
     rep('65+', 225) # 30 %
-  ) %>%
+  ) |>
     sample(),
   w_race = c(
     rep('White', 660), # 88%
     rep('Non-white', 75), # 10%
     rep('MISSING', 15) # 2%
-  ) %>%
+  ) |>
     sample()
 )
 
@@ -65,7 +65,7 @@ test_that('Error: Unnamed Population Params', {
 
 
 test_that('Error: Stops if NA Values', {
-  test_df_with_nas <- test_df %>%
+  test_df_with_nas <- test_df |>
     dplyr::mutate(
       w_sex = ifelse(
         w_sex == 'MISSING',
@@ -152,7 +152,7 @@ test_that('Column Names', {
     )
   )
 
-  names_actual <- target_w_sex %>%
+  names_actual <- target_w_sex |>
     names()
   names_expected <- c(
     'w_sex',
@@ -176,7 +176,7 @@ test_that('Row Names', {
     )
   )
 
-  levels_actual <- target_w_age %>%
+  levels_actual <- target_w_age |>
     dplyr::pull(w_age)
   levels_expected <- c(
     '18 - 34',
@@ -200,7 +200,7 @@ test_that('Extracts "MISSING" Values', {
     )
   )
 
-  levels <- target_w_sex %>%
+  levels <- target_w_sex |>
     dplyr::pull(w_sex)
 
   expect_true('MISSING' %in% levels)
@@ -217,8 +217,8 @@ test_that('Correct Number of "MISSING" Values', {
     )
   )
 
-  n_size <- target_w_sex %>%
-    dplyr::pull(prop) %>%
+  n_size <- target_w_sex |>
+    dplyr::pull(prop) |>
     dplyr::nth(3)
 
   expect_true(n_size == 7)

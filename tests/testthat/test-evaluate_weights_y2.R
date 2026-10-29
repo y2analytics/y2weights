@@ -7,7 +7,7 @@ test_df <- data.frame(
     rep('Male', 375), # 50%
     rep('Female', 368), # 49%
     rep('MISSING', 7) # 1%
-  ) %>%
+  ) |>
     sample(),
   w_age = c(
     rep('18 - 34', 75), # 10%
@@ -15,13 +15,13 @@ test_df <- data.frame(
     rep('45 - 54', 150), # 20%
     rep('55 - 64', 150), # 20%
     rep('65+', 225) # 30 %
-  ) %>%
+  ) |>
     sample(),
   w_race = c(
     rep('White', 660), # 88%
     rep('Non-white', 75), # 10%
     rep('MISSING', 15) # 2%
-  ) %>%
+  ) |>
     sample()
 )
 
@@ -46,7 +46,7 @@ test_that('Error: Missing weight_var', {
   test_df$weights <- weights(svy_design)
 
   expect_error(
-    weights_eval <- test_df %>%
+    weights_eval <- test_df |>
       evaluate_weights_y2(
         w_sex
       ),
@@ -79,7 +79,7 @@ test_that('Evaluation Keeps Missing Values', {
     w_sex,
     weight_var = weights
   )
-  var_levels_present <- weights_eval %>% dplyr::pull(label)
+  var_levels_present <- weights_eval |> dplyr::pull(label)
 
   weights_eval <- evaluate_weights_y2(
     test_df,
@@ -87,7 +87,7 @@ test_that('Evaluation Keeps Missing Values', {
     weight_var = weights,
     remove_missing = TRUE
   )
-  var_levels_missing <- weights_eval %>% dplyr::pull(label)
+  var_levels_missing <- weights_eval |> dplyr::pull(label)
 
   expect_true('MISSING' %in% var_levels_present)
   expect_true(!'MISSING' %in% var_levels_missing)
@@ -110,7 +110,7 @@ test_that('Correct columns for non-weighting vars', {
   )
   test_df$weights <- weights(svy_design)
 
-  test_df_new_var <- test_df %>%
+  test_df_new_var <- test_df |>
     dplyr::mutate(
       w_party = c(
         rep('Democrat', 113),
@@ -148,7 +148,7 @@ test_that('Correct column order for mixed var types', {
   )
   test_df$weights <- weights(svy_design)
 
-  test_df_new_var <- test_df %>%
+  test_df_new_var <- test_df |>
     dplyr::mutate(
       w_party = c(
         rep('Democrat', 113),
@@ -207,7 +207,10 @@ test_that('Targets are matched on value for labelled variables', {
     weight_var = weights
   )
 
-  expect_equal(weights_eval$label, c('Canada', 'United States', 'Norway', 'Other'))
+  expect_equal(
+    weights_eval$label,
+    c('Canada', 'United States', 'Norway', 'Other')
+  )
   expect_equal(weights_eval$target, c(.4, .4, .15, .05))
   expect_false('value' %in% colnames(weights_eval))
 })

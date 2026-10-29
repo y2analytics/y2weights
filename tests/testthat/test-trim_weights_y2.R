@@ -7,7 +7,7 @@ test_df <- data.frame(
     rep('Male', 375), # 50%
     rep('Female', 368), # 49%
     rep('MISSING', 7) # 1%
-  ) %>%
+  ) |>
     sample(),
   w_age = c(
     rep('18 - 34', 75), # 10%
@@ -15,13 +15,13 @@ test_df <- data.frame(
     rep('45 - 54', 150), # 20%
     rep('55 - 64', 150), # 20%
     rep('65+', 225) # 30 %
-  ) %>%
+  ) |>
     sample(),
   w_race = c(
     rep('White', 660), # 88%
     rep('Non-white', 75), # 10%
     rep('MISSING', 15) # 2%
-  ) %>%
+  ) |>
     sample()
 )
 
@@ -65,7 +65,7 @@ test_that('Right output', {
     w_race
   )
 
-  test_df <- test_df %>%
+  test_df <- test_df |>
     dplyr::mutate(
       weights = weights(svy_design),
       trimmed_weights = trim_weights_y2(svy_design)

@@ -13,7 +13,7 @@
 #' @export
 #' @return A vector of trimmed weights constructed using the weights_schema, a survey.design object
 #' @examples
-#' municipal_data %>%
+#' municipal_data |>
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
@@ -22,7 +22,7 @@
 #'       '3' = .01
 #'     )
 #'   )
-#' weights_schema <- municipal_data %>%
+#' weights_schema <- municipal_data |>
 #'   rake_y2(
 #'     s_sex
 #'   )
@@ -30,7 +30,7 @@
 #' # Default method (Standard deviations)
 #' municipal_data$trimmed_weights <- trim_weights_y2(weights_schema)
 #' # OR
-#' municipal_data %>%
+#' municipal_data |>
 #'   dplyr::mutate(
 #'     trimmed_weights = trim_weights_y2(
 #'       weights_schema
@@ -38,7 +38,7 @@
 #'   )
 #'
 #' # Percentile method
-#' municipal_data %>%
+#' municipal_data |>
 #'   dplyr::mutate(
 #'     trimmed_weights = trim_weights_y2(
 #'       weights_schema,
@@ -49,7 +49,7 @@
 #'   )
 #'
 #' # Decimal method
-#' municipal_data %>%
+#' municipal_data |>
 #'   dplyr::mutate(
 #'     trimmed_weights = trim_weights_y2(
 #'       weights_schema,
