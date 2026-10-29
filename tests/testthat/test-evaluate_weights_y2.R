@@ -177,3 +177,63 @@ test_that('Correct column order for mixed var types', {
     )
   )
 })
+
+# Labelled and factor variables -------------------------------------------
+
+test_that('Targets are matched on value for labelled variables', {
+  set.seed(1)
+  labelled_df <- tibble::tibble(
+    country = haven::labelled(
+      sample(c(1, 2, 3, 97), 500, replace = TRUE, prob = c(.5, .3, .15, .05)),
+      labels = c(
+        'Canada' = 1,
+        'United States' = 2,
+        'Norway' = 3,
+        'Other' = 97
+      )
+    )
+  )
+
+  define_target_y2(
+    labelled_df,
+    country,
+    c('1' = .4, '2' = .4, '3' = .15, '97' = .05)
+  )
+  labelled_df$weights <- weights(rake_y2(labelled_df, country))
+
+  weights_eval <- evaluate_weights_y2(
+    labelled_df,
+    country,
+    weight_var = weights
+  )
+
+  expect_equal(weights_eval$label, c('Canada', 'United States', 'Norway', 'Other'))
+  expect_equal(weights_eval$target, c(.4, .4, .15, .05))
+  expect_false('value' %in% colnames(weights_eval))
+})
+
+test_that('Targets are matched on label for factor variables', {
+  set.seed(1)
+  factor_df <- tibble::tibble(
+    region = factor(
+      sample(c('East', 'West'), 500, replace = TRUE, prob = c(.7, .3)),
+      levels = c('East', 'West')
+    )
+  )
+
+  define_target_y2(
+    factor_df,
+    region,
+    c('East' = .5, 'West' = .5)
+  )
+  factor_df$weights <- weights(rake_y2(factor_df, region))
+
+  weights_eval <- evaluate_weights_y2(
+    factor_df,
+    region,
+    weight_var = weights
+  )
+
+  expect_equal(weights_eval$label, c('East', 'West'))
+  expect_equal(weights_eval$target, c(.5, .5))
+})
