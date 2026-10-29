@@ -14,9 +14,9 @@
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
-#'       '1' = .49,
-#'       '2' = .5,
-#'       '3' = .01
+#'       '1' = 0.49,
+#'       '2' = 0.5,
+#'       '3' = 0.01
 #'     )
 #'   )
 #' weights_schema <- municipal_data |>
@@ -57,7 +57,7 @@ rake_y2 <- function(
     }
   }
 
-  if (length(nonexistent > 0)) {
+  if (length(nonexistent) > 0) {
     stop(
       stringr::str_c(
         'Expected target(s) "',

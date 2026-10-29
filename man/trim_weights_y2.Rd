@@ -34,9 +34,9 @@ municipal_data |>
   define_target_y2(
     s_sex,
     c(
-      '1' = .49,
-      '2' = .5,
-      '3' = .01
+      '1' = 0.49,
+      '2' = 0.5,
+      '3' = 0.01
     )
   )
 weights_schema <- municipal_data |>
@@ -60,8 +60,8 @@ municipal_data |>
     trimmed_weights = trim_weights_y2(
       weights_schema,
       limit_method = 'percentile',
-      upper_limit = .975,
-      lower_limit = .025
+      upper_limit = 0.975,
+      lower_limit = 0.025
     )
   )
 

@@ -17,9 +17,9 @@
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
-#'       '1' = .49,
-#'       '2' = .5,
-#'       '3' = .01
+#'       '1' = 0.49,
+#'       '2' = 0.5,
+#'       '3' = 0.01
 #'     )
 #'   )
 #'
@@ -102,7 +102,7 @@ combine_data <- function(
     'label'
   )
   ## Unweighted freqs
-  if (remove_missing == TRUE) {
+  if (remove_missing) {
     # Filter out "MISSING" values
     unweighted <-
       dataset |>
@@ -136,7 +136,7 @@ combine_data <- function(
   }
 
   ## Weighted freqs
-  if (remove_missing == TRUE) {
+  if (remove_missing) {
     # Filter out "MISSING" values
     weighted <-
       dataset |>
