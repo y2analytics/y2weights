@@ -49,34 +49,33 @@ target, result_weighted, movement, diff_from_target
 ## Examples
 
 ``` r
-municipal_data |>
+municipal_data %>%
   define_target_y2(
     s_sex,
     c(
-      '1' = 0.49,
-      '2' = 0.5,
-      '3' = 0.01
+      '1' = .49,
+      '2' = .5,
+      '3' = .01
     )
   )
-#> <environment: R_GlobalEnv>
+#> Error in as.character(x): Can't convert `x` <haven_labelled> to <character>.
 
-weights_schema <- municipal_data |>
+weights_schema <- municipal_data %>%
   rake_y2(
     s_sex
   )
+#> Error in rake_y2(., s_sex): Expected target(s) "target_s_sex" not found
 
 municipal_data$trimmed_weights <- trim_weights_y2(weights_schema)
+#> Error: object 'weights_schema' not found
 
-municipal_data |>
+municipal_data %>%
   evaluate_weights_y2(
     s_sex,
     weight_var = trimmed_weights
   )
-#> # A tibble: 3 × 7
-#>   variable label               result_unweighted target result_weighted movement
-#>   <chr>    <chr>                           <dbl>  <dbl>           <dbl>    <dbl>
-#> 1 s_sex    Male                             0.35   0.49            0.49     0.14
-#> 2 s_sex    Female                           0.41   0.5             0.5      0.09
-#> 3 s_sex    In another way, sp…              0.24   0.01            0.01    -0.23
-#> # ℹ 1 more variable: diff_from_target <dbl>
+#> Error in purrr::map(variables, ~combine_data(w_variable = .x, nas = nas,     dataset = dataset, weight = {        {            weight_var        }    }, remove_missing = remove_missing)): ℹ In index: 1.
+#> Caused by error in `y2clerk::freq()`:
+#> ! `wt` column `trimmed_weights` not found in `dataset`.
+#> ℹ Did you mean: "weights"?
 ```

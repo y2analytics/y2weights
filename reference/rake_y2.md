@@ -29,17 +29,17 @@ weights_schema argument of trim_weights_y2().
 ## Examples
 
 ``` r
-municipal_data |>
+municipal_data %>%
   define_target_y2(
     s_sex,
     c(
-      '1' = 0.49,
-      '2' = 0.5,
-      '3' = 0.01
+      '1' = .49,
+      '2' = .5,
+      '3' = .01
     )
   )
 #> <environment: R_GlobalEnv>
-weights_schema <- municipal_data |>
+weights_schema <- municipal_data %>%
   rake_y2(
     s_sex
   )
