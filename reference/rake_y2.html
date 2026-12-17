@@ -28,7 +28,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Rake weights using target parameter tables</h1>
-      <small class="dont-index">Source: <a href="https://github.com/y2analytics/y2weights/blob/0.1.1/R/rake_y2.R" class="external-link"><code>R/rake_y2.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/y2analytics/y2weights/blob/master/R/rake_y2.R" class="external-link"><code>R/rake_y2.R</code></a></small>
       <div class="d-none name"><code>rake_y2.Rd</code></div>
     </div>
 
@@ -60,17 +60,17 @@
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">municipal_data</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">municipal_data</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="define_target_y2.html">define_target_y2</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="va">s_sex</span>,</span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>      <span class="st">'1'</span> <span class="op">=</span> <span class="fl">.49</span>,</span></span>
-<span class="r-in"><span>      <span class="st">'2'</span> <span class="op">=</span> <span class="fl">.5</span>,</span></span>
-<span class="r-in"><span>      <span class="st">'3'</span> <span class="op">=</span> <span class="fl">.01</span></span></span>
+<span class="r-in"><span>      <span class="st">'1'</span> <span class="op">=</span> <span class="fl">0.49</span>,</span></span>
+<span class="r-in"><span>      <span class="st">'2'</span> <span class="op">=</span> <span class="fl">0.5</span>,</span></span>
+<span class="r-in"><span>      <span class="st">'3'</span> <span class="op">=</span> <span class="fl">0.01</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: R_GlobalEnv&gt;</span>
-<span class="r-in"><span><span class="va">weights_schema</span> <span class="op">&lt;-</span> <span class="va">municipal_data</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
+<span class="r-in"><span><span class="va">weights_schema</span> <span class="op">&lt;-</span> <span class="va">municipal_data</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">rake_y2</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="va">s_sex</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>

@@ -35,14 +35,14 @@ A tibble with population parameters to the environment
 ## Examples
 
 ``` r
-municipal_data %>%
+municipal_data |>
   define_target_y2(
     s_sex,
     c(
-      '1' = .49,
-      '2' = .5,
-      '3' = .01
+      '1' = 0.49,
+      '2' = 0.5,
+      '3' = 0.01
     )
   )
-#> Error in as.character(x): Can't convert `x` <haven_labelled> to <character>.
+#> <environment: R_GlobalEnv>
 ```

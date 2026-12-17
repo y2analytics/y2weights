@@ -58,17 +58,17 @@ survey.design object
 ## Examples
 
 ``` r
-municipal_data %>%
+municipal_data |>
   define_target_y2(
     s_sex,
     c(
-      '1' = .49,
-      '2' = .5,
-      '3' = .01
+      '1' = 0.49,
+      '2' = 0.5,
+      '3' = 0.01
     )
   )
 #> <environment: R_GlobalEnv>
-weights_schema <- municipal_data %>%
+weights_schema <- municipal_data |>
   rake_y2(
     s_sex
   )
@@ -76,7 +76,7 @@ weights_schema <- municipal_data %>%
 # Default method (Standard deviations)
 municipal_data$trimmed_weights <- trim_weights_y2(weights_schema)
 # OR
-municipal_data %>%
+municipal_data |>
   dplyr::mutate(
     trimmed_weights = trim_weights_y2(
       weights_schema
@@ -104,13 +104,13 @@ municipal_data %>%
 #> #   n_overall_1 <dbl>, s_5year <dbl+lbl>, oe_likemost <chr>, …
 
 # Percentile method
-municipal_data %>%
+municipal_data |>
   dplyr::mutate(
     trimmed_weights = trim_weights_y2(
       weights_schema,
       limit_method = 'percentile',
-      upper_limit = .975,
-      lower_limit = .025
+      upper_limit = 0.975,
+      lower_limit = 0.025
     )
   )
 #> # A tibble: 100 × 60
@@ -135,7 +135,7 @@ municipal_data %>%
 #> #   n_overall_1 <dbl>, s_5year <dbl+lbl>, oe_likemost <chr>, …
 
 # Decimal method
-municipal_data %>%
+municipal_data |>
   dplyr::mutate(
     trimmed_weights = trim_weights_y2(
       weights_schema,
