@@ -20,13 +20,13 @@ A tibble with population parameters to the environment
 Use define_target_y2() to create a table of target population parameters to be used for weighting data. To avoid typos, define_target_y2() will automatically create an object in your R environment using the provided variable to create the name (e.g., "target_varname").
 }
 \examples{
-municipal_data \%>\%
+municipal_data |>
   define_target_y2(
     s_sex,
     c(
-      '1' = .49,
-      '2' = .5,
-      '3' = .01
+      '1' = 0.49,
+      '2' = 0.5,
+      '3' = 0.01
     )
   )
 }

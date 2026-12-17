@@ -13,24 +13,24 @@
 #' @export
 #' @return A tibble with the following columns: variable, label, result_unweighted, target, result_weighted, movement, diff_from_target
 #' @examples
-#' municipal_data %>%
+#' municipal_data |>
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
-#'       '1' = .49,
-#'       '2' = .5,
-#'       '3' = .01
+#'       '1' = 0.49,
+#'       '2' = 0.5,
+#'       '3' = 0.01
 #'     )
 #'   )
 #'
-#' weights_schema <- municipal_data %>%
+#' weights_schema <- municipal_data |>
 #'   rake_y2(
 #'     s_sex
 #'   )
 #'
 #' municipal_data$trimmed_weights <- trim_weights_y2(weights_schema)
 #'
-#' municipal_data %>%
+#' municipal_data |>
 #'   evaluate_weights_y2(
 #'     s_sex,
 #'     weight_var = trimmed_weights
@@ -48,27 +48,28 @@ evaluate_weights_y2 <- function(
   }
 
   variables <-
-    dataset %>%
+    dataset |>
     dplyr::select(
       ...
-    ) %>%
+    ) |>
     names()
 
   results <- purrr::map(
     variables,
-    ~ combine_data(
-      w_variable = .x,
-      nas = nas,
-      dataset = dataset,
-      weight = {{ weight_var }},
-      remove_missing = remove_missing
-    )
-  ) %>%
+    \(x)
+      combine_data(
+        w_variable = x,
+        nas = nas,
+        dataset = dataset,
+        weight = {{ weight_var }},
+        remove_missing = remove_missing
+      )
+  ) |>
     purrr::list_rbind()
 
   ## Final re-ordering if results contain weighting and non-weighting vars and non-weighting vars are first
   if ('target' %in% colnames(results)) {
-    results <- results %>%
+    results <- results |>
       dplyr::select(
         'variable',
         'label',
@@ -94,68 +95,76 @@ combine_data <- function(
   remove_missing
 ) {
   w_var_quoed <- rlang::sym(w_variable)
+  # Same keying rule as define_target_y2(): labelled targets are named by value
+  target_key <- dplyr::if_else(
+    haven::is.labelled(dataset[[w_variable]]),
+    'value',
+    'label'
+  )
   ## Unweighted freqs
-  if (remove_missing == TRUE) {
+  if (remove_missing) {
     # Filter out "MISSING" values
     unweighted <-
-      dataset %>%
+      dataset |>
       dplyr::filter(
         .data[[w_variable]] != 'MISSING'
-      ) %>%
+      ) |>
       y2clerk::freq(
         !!w_var_quoed,
         nas = nas
-      ) %>%
+      ) |>
       dplyr::select(
         'variable',
+        'value',
         'label',
         result_unweighted = 'result'
       )
   } else {
     # Keep "MISSING" values
     unweighted <-
-      dataset %>%
+      dataset |>
       y2clerk::freq(
         !!w_var_quoed,
         nas = nas
-      ) %>%
+      ) |>
       dplyr::select(
         'variable',
+        'value',
         'label',
         result_unweighted = 'result'
       )
   }
 
   ## Weighted freqs
-  if (remove_missing == TRUE) {
+  if (remove_missing) {
     # Filter out "MISSING" values
     weighted <-
-      dataset %>%
+      dataset |>
       dplyr::filter(
         .data[[w_variable]] != 'MISSING'
-      ) %>%
+      ) |>
       y2clerk::freq(
         !!w_var_quoed,
         wt = {{ weight }},
         nas = nas
-      ) %>%
+      ) |>
       dplyr::select(
         'variable',
-        'label',
+        'value',
         result_weighted = 'result'
       )
   } else {
     # Keep "MISSING" values
     weighted <-
-      dataset %>%
+      dataset |>
       y2clerk::freq(
         !!w_var_quoed,
         wt = {{ weight }},
         nas = nas
-      ) %>%
+      ) |>
       dplyr::select(
         'variable',
-        'label',
+        'value',
         result_weighted = 'result'
       )
   }
@@ -171,14 +180,14 @@ combine_data <- function(
             w_variable
           )
         )
-      ) %>%
+      ) |>
       dplyr::mutate(
         variable = w_variable,
         target = round(.data$prop / n, 2)
-      ) %>%
+      ) |>
       dplyr::select(
         'variable',
-        label = 1,
+        !!target_key := 1,
         'target'
       )
   }
@@ -186,15 +195,15 @@ combine_data <- function(
   ## Final combined output
   if (exists(stringr::str_c('target_', w_variable))) {
     # For weighting vars
-    results <- unweighted %>%
+    results <- unweighted |>
       dplyr::left_join(
         expected,
-        by = c('variable', 'label')
-      ) %>%
+        by = c('variable', target_key)
+      ) |>
       dplyr::left_join(
         weighted,
-        by = c('variable', 'label')
-      ) %>%
+        by = c('variable', 'value')
+      ) |>
       dplyr::mutate(
         movement = round(
           .data$result_weighted - .data$result_unweighted,
@@ -207,11 +216,11 @@ combine_data <- function(
       )
   } else {
     # For non-weighting vars
-    results <- unweighted %>%
+    results <- unweighted |>
       dplyr::left_join(
         weighted,
-        by = c('variable', 'label')
-      ) %>%
+        by = c('variable', 'value')
+      ) |>
       dplyr::mutate(
         movement = round(
           .data$result_weighted - .data$result_unweighted,
@@ -219,6 +228,8 @@ combine_data <- function(
         )
       )
   }
+
+  results <- dplyr::select(results, !'value')
 
   return(results)
 }

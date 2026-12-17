@@ -18,16 +18,16 @@ A complex, raked, survey.design object. This output will be used in the weights_
 Use rake_y2() in conjunction with define_target_y2() to rake weights cleanly and with easier to understand errors. rake_y2() will automatically pull target population parameter tables from your environment that have matching names to the variables provided.
 }
 \examples{
-municipal_data \%>\%
+municipal_data |>
   define_target_y2(
     s_sex,
     c(
-      '1' = .49,
-      '2' = .5,
-      '3' = .01
+      '1' = 0.49,
+      '2' = 0.5,
+      '3' = 0.01
     )
   )
-weights_schema <- municipal_data \%>\%
+weights_schema <- municipal_data |>
   rake_y2(
     s_sex
   )

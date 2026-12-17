@@ -10,16 +10,16 @@
 #' @export
 #' @return A complex, raked, survey.design object. This output will be used in the weights_schema argument of trim_weights_y2().
 #' @examples
-#' municipal_data %>%
+#' municipal_data |>
 #'   define_target_y2(
 #'     s_sex,
 #'     c(
-#'       '1' = .49,
-#'       '2' = .5,
-#'       '3' = .01
+#'       '1' = 0.49,
+#'       '2' = 0.5,
+#'       '3' = 0.01
 #'     )
 #'   )
-#' weights_schema <- municipal_data %>%
+#' weights_schema <- municipal_data |>
 #'   rake_y2(
 #'     s_sex
 #'   )
@@ -29,20 +29,18 @@ rake_y2 <- function(
   ...
 ) {
   variable_string <-
-    dataset %>%
+    dataset |>
     dplyr::select(
       ...
-    ) %>%
+    ) |>
     names()
 
   variable_list <-
     stringr::str_c(
       '~',
       variable_string
-    ) %>%
-    purrr::map(
-      ~ as.formula(.x)
-    )
+    ) |>
+    purrr::map(stats::as.formula)
 
   # Ensure every target exists
   props_list <-
@@ -59,7 +57,7 @@ rake_y2 <- function(
     }
   }
 
-  if (length(nonexistent > 0)) {
+  if (length(nonexistent) > 0) {
     stop(
       stringr::str_c(
         'Expected target(s) "',
@@ -77,13 +75,9 @@ rake_y2 <- function(
     stringr::str_c(
       'target_',
       variable_string
-    ) %>%
+    ) |>
     purrr::map(
-      ~ eval(
-        as.symbol(
-          .x
-        )
-      )
+      \(x) eval(as.symbol(x))
     )
 
   svy_start_weight <-
@@ -98,7 +92,7 @@ rake_y2 <- function(
       design = svy_start_weight,
       sample.margins = variable_list,
       population.margins = props_list
-    ) %>%
+    ) |>
     suppressWarnings()
 
   return(svy_design)
